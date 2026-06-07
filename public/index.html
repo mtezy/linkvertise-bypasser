@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linkvertise Bypasser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background: hsl(0 0% 3.9%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(0 0% 6.5%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(0 0% 6.5%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(217.2 91.2% 59.8%);
+    --primary-foreground: hsl(0 0% 3.9%);
+    --secondary: hsl(0 0% 14.9%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(0 0% 14.9%);
+    --muted-foreground: hsl(0 0% 63.9%);
+    --accent: hsl(0 0% 14.9%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 50.6%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --success: hsl(142.1 70.6% 45.3%);
+    --warning: hsl(38 92% 50%);
+    --border: hsl(0 0% 14.9%);
+    --input: hsl(0 0% 14.9%);
+    --ring: hsl(217.2 91.2% 59.8%);
+    --radius: 0.5rem;
+    --radius-lg: 0.75rem;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px 40px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .container { width: 100%; max-width: 720px; }
+
+  /* ─── Header ─── */
+  .header { text-align: center; margin-bottom: 48px; }
+  .header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--primary), hsl(262.1 83.3% 57.8%));
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, hsl(217.2 91.2% 75%), hsl(262.1 83.3% 75%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .header p { color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5; }
+
+  /* ─── Card ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 24px 24px 0;
+  }
+  .card-content {
+    padding: 24px;
+  }
+  .card-footer {
+    padding: 16px 24px 24px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .card-footer.show { display: block; }
+
+  /* ─── Input ─── */
+  .input-wrapper {
+    display: flex;
+    gap: 12px;
+  }
+  .input-group {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input {
+    width: 100%;
+    height: 44px;
+    background: var(--background);
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    padding: 0 40px 0 16px;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px; height: 32px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 1rem;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .input-clear.show { display: flex; }
+  .input-clear:hover { color: var(--foreground); background: var(--muted); }
+  .input::placeholder { color: var(--muted-foreground); opacity: 0.6; }
+  .input:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 2px hsla(217.2, 91.2%, 59.8%, 0.2);
+  }
+  .input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    transition: all 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .btn-primary:hover { background: hsl(217.2 91.2% 53%); }
+  .btn-secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: hsl(0 0% 20%); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--foreground);
+  }
+  .btn-ghost:hover { background: var(--accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
+    height: 34px;
+    padding: 0 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: hsla(217.2, 91.2%, 59.8%, 0.05); }
+  .btn-sm { height: 34px; padding: 0 12px; font-size: 0.8125rem; }
+  .btn-xs { height: 28px; padding: 0 10px; font-size: 0.75rem; border-radius: calc(var(--radius) - 2px); }
+
+  /* ─── Spinner ─── */
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid hsla(0,0%,100%,0.2);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-in { animation: fadeIn 0.2s ease-out; }
+
+  /* ─── Alert ─── */
+  .alert {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .alert.show { display: flex; animation: fadeIn 0.2s ease-out; }
+  .alert-info { background: hsla(217.2, 91.2%, 59.8%, 0.08); border: 1px solid hsla(217.2, 91.2%, 59.8%, 0.2); }
+  .alert-success { background: hsla(142.1, 70.6%, 45.3%, 0.08); border: 1px solid hsla(142.1, 70.6%, 45.3%, 0.2); }
+  .alert-error { background: hsla(0, 62.8%, 50.6%, 0.08); border: 1px solid hsla(0, 62.8%, 50.6%, 0.2); }
+  .alert-info .alert-icon { color: var(--primary); }
+  .alert-success .alert-icon { color: var(--success); }
+  .alert-error .alert-icon { color: var(--destructive); }
+  .alert-icon { flex-shrink: 0; margin-top: 1px; font-size: 1rem; }
+
+  /* ─── Results ─── */
+  .results { display: none; }
+  .results.show { display: block; animation: fadeIn 0.2s ease-out; }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .results-header h3 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .results-meta {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-mega { background: hsla(0,84.2%,60.2%,0.12); color: hsl(0 84.2% 60.2%); }
+  .badge-bunkr { background: hsla(38,92%,50%,0.12); color: hsl(38 92% 50%); }
+  .badge-mediafire { background: hsla(217.2,91.2%,59.8%,0.12); color: var(--primary); }
+  .badge-gofile { background: hsla(262.1,83.3%,57.8%,0.12); color: hsl(262.1 83.3% 75%); }
+  .badge-dropbox { background: hsla(210,100%,56%,0.12); color: hsl(210 100% 65%); }
+  .badge-gdrive { background: hsla(217.2,22%,40%,0.15); color: hsl(0 0% 80%); }
+  .badge-other { background: hsla(0,0%,63.9%,0.12); color: var(--muted-foreground); }
+
+  /* ─── Link Item ─── */
+  .link-group { margin-bottom: 20px; }
+  .link-group:last-child { margin-bottom: 0; }
+  .link-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .link-group-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+  }
+  .link-row:hover { border-color: hsl(0 0% 25%); }
+  .link-url {
+    flex: 1;
+    font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    word-break: break-all;
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+
+  /* ─── Logs ─── */
+  .logs { display: none; }
+  .logs.show { display: block; animation: fadeIn 0.2s ease-out; }
+  .logs-inner {
+    margin-top: 4px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+  }
+  .log-success { color: var(--success); }
+  .log-error { color: var(--destructive); }
+  .log-dim { opacity: 0.5; }
+
+  /* ─── Examples ─── */
+  .examples {
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .examples span { opacity: 0.6; }
+  .example-link {
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.15s;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .example-link:hover { background: hsla(217.2,91.2%,59.8%,0.08); }
+
+  /* ─── Skeleton ─── */
+  .skeleton {
+    background: var(--muted);
+    border-radius: var(--radius);
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; }
+  }
+
+  /* ─── Separator ─── */
+  .separator {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">&#9889;</div>
+    <h1>Linkvertise Bypasser</h1>
+    <p>Bypass adwalls instantly &amp; auto-extract MEGA, Bunkr, and other download links</p>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="input-wrapper">
+        <div class="input-group">
+          <input
+            class="input"
+            type="text"
+            id="urlInput"
+            placeholder="Paste Linkvertise URL..."
+            autofocus
+            autocomplete="off"
+            oninput="toggleClear()"
+          >
+          <button class="input-clear" id="clearBtn" onclick="clearInput()" aria-label="Clear input">&times;</button>
+        </div>
+        <button class="btn btn-primary" id="bypassBtn" onclick="doBypass()">
+          Bypass
+        </button>
+      </div>
+    </div>
+    <div class="card-content" id="dynamicContent">
+      <!-- Alert -->
+      <div id="alert" class="alert"></div>
+
+      <!-- Results -->
+      <div id="results" class="results" style="margin-top:16px">
+        <div class="results-header">
+          <h3 id="resultsTitle"></h3>
+          <div class="results-meta">
+            <button id="openAllBtn" class="btn btn-primary btn-sm" onclick="openAllClicked()" style="display:none">Open All</button>
+            <span id="resultsTime"></span>
+            <span id="resultsDest" style="color:var(--primary);cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" onclick="window.open(this.textContent)" title="Open destination"></span>
+          </div>
+        </div>
+        <div id="linkGroups"></div>
+      </div>
+
+      <!-- Logs -->
+      <div id="logs" class="logs" style="margin-top:16px">
+        <div class="logs-inner" id="logsContent"></div>
+      </div>
+    </div>
+    <div class="card-footer" id="examples">
+      <div class="examples">
+        <span>Try:</span>
+        <a class="example-link" onclick="demo('https://linkvertise.com/584632/OaDaUjJR4wrG')">Example 1</a>
+        <span>&middot;</span>
+        <a class="example-link" onclick="demo('https://link-target.net/584632/OaDaUjJR4wrG')">link-target</a>
+        <span>&middot;</span>
+        <a class="example-link" onclick="demo('https://direct-link.net/584632/OaDaUjJR4wrG')">direct-link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api/bypass';
+
+function $(id) { return document.getElementById(id); }
+
+// ─── Alert ───
+function showAlert(msg, type, icon) {
+  const el = $('alert');
+  el.className = `alert show alert-${type}`;
+  el.innerHTML = `<span class="alert-icon">${icon}</span><span>${msg}</span>`;
+}
+function hideAlert() { $('alert').className = 'alert'; }
+
+// ─── Results ───
+function hideResults() {
+  $('results').classList.remove('show');
+  $('linkGroups').innerHTML = '';
+}
+
+// ─── Logs ───
+function addLog(msg, cls) {
+  const el = $('logsContent');
+  const div = document.createElement('div');
+  div.className = cls || '';
+  div.textContent = '> ' + msg;
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+}
+function clearLogs() {
+  $('logsContent').innerHTML = '';
+  $('logs').classList.remove('show');
+}
+
+// ─── Copy ───
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 1500);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+// ─── Category config ───
+const CATS = [
+  { key: 'mega',     label: 'MEGA',       badge: 'badge-mega',     icon: '&#128230;' },
+  { key: 'bunkr',    label: 'Bunkr',      badge: 'badge-bunkr',    icon: '&#128190;' },
+  { key: 'mediafire',label: 'Mediafire',  badge: 'badge-mediafire',icon: '&#128196;' },
+  { key: 'gofile',   label: 'Gofile',     badge: 'badge-gofile',   icon: '&#128451;' },
+  { key: 'dropbox',  label: 'Dropbox',    badge: 'badge-dropbox',  icon: '&#128193;' },
+  { key: 'gdrive',   label: 'Google Drive',badge: 'badge-gdrive',  icon: '&#128194;' },
+  { key: 'pixeldrain',label:'Pixeldrain', badge: 'badge-other',    icon: '&#128228;' },
+  { key: 'cyberdrop',label: 'Cyberdrop',  badge: 'badge-other',    icon: '&#128190;' },
+  { key: 'other',    label: 'Other',      badge: 'badge-other',    icon: '&#128279;' },
+];
+
+function openLink(url) {
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function openAllLinks(linkGroups) {
+  let count = 0;
+  for (const cat of CATS) {
+    const urls = linkGroups[cat.key];
+    if (!urls) continue;
+    for (const url of urls) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      count++;
+    }
+  }
+  return count;
+}
+
+function renderResults(data) {
+  const extracted = data.extracted || data;
+  const links = extracted.links || {};
+  const total = extracted.total_links || 0;
+
+  $('results').classList.add('show');
+  $('resultsTitle').textContent = `Found ${total} link${total !== 1 ? 's' : ''}`;
+
+  const elapsed = data.duration || '';
+  $('resultsTime').textContent = elapsed;
+  $('resultsDest').textContent = data.destination || data.url || '';
+  $('resultsDest').style.display = data.destination ? '' : 'none';
+
+  const container = $('linkGroups');
+  container.innerHTML = '';
+
+  // Store links for "Open All"
+  let allLinks = [];
+
+  let hasAny = false;
+  for (const cat of CATS) {
+    const urls = links[cat.key];
+    if (!urls || urls.length === 0) continue;
+    hasAny = true;
+    for (const u of urls) allLinks.push(u);
+
+    const group = document.createElement('div');
+    group.className = 'link-group animate-in';
+
+    group.innerHTML = `
+      <div class="link-group-header">
+        <span class="badge ${cat.badge}">${cat.icon} ${cat.label}</span>
+        <span class="link-group-title">${urls.length} link${urls.length>1?'s':''}</span>
+      </div>
+      <div class="link-list">
+        ${urls.map((url, i) => `
+          <div class="link-row">
+            <span class="link-url" title="${esc(url)}">${esc(url)}</span>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="btn btn-outline btn-xs" onclick="openLink('${esc(url)}')">Open</button>
+              <button class="btn btn-outline btn-xs" onclick="copyText('${esc(url)}', this)">Copy</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(group);
+  }
+
+  if (!hasAny) {
+    $('openAllBtn').style.display = 'none';
+    container.innerHTML = '<p style="color:var(--muted-foreground);font-size:0.875rem;padding:12px 0;">No download links found on the destination page</p>';
+  } else {
+    $('openAllBtn').style.display = '';
+    $('openAllBtn').textContent = `Open All (${allLinks.length})`;
+    window._cachedAllLinks = allLinks;
+  }
+}
+
+function openAllClicked() {
+  const links = window._cachedAllLinks || [];
+  if (links.length === 0) return;
+  for (const url of links) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  $('openAllBtn').textContent = 'Opened!';
+  setTimeout(() => {
+    $('openAllBtn').textContent = `Open All (${links.length})`;
+  }, 1500);
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ─── Input clear ───
+function toggleClear() {
+  const input = $('urlInput');
+  const btn = $('clearBtn');
+  btn.className = input.value.length > 0 ? 'input-clear show' : 'input-clear';
+}
+
+function clearInput() {
+  const input = $('urlInput');
+  input.value = '';
+  input.focus();
+  $('clearBtn').className = 'input-clear';
+  hideAlert();
+  hideResults();
+  clearLogs();
+  $('logs').classList.remove('show');
+}
+
+// ─── Main bypass flow ───
+function demo(url) {
+  $('urlInput').value = url;
+  toggleClear();
+  doBypass();
+}
+
+async function doBypass() {
+  const raw = $('urlInput').value.trim();
+  if (!raw) {
+    showAlert('Please enter a Linkvertise URL', 'error', '&#10006;');
+    return;
+  }
+
+  let url = raw;
+  try { url = new URL(raw).href; } catch {
+    showAlert('Invalid URL format', 'error', '&#10006;');
+    return;
+  }
+
+  // Reset UI
+  hideAlert();
+  hideResults();
+  clearLogs();
+  $('logs').classList.add('show');
+  $('examples').classList.remove('show');
+
+  const btn = $('bypassBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Bypassing...';
+
+  showAlert('<span class="spinner"></span> Connecting to bypass engine...', 'info', '&#9889;');
+  addLog(`Input: ${url}`);
+
+  const start = performance.now();
+
+  try {
+    const resp = await fetch(`${API}?url=${encodeURIComponent(url)}`);
+    const data = await resp.json();
+    const elapsed = ((performance.now() - start) / 1000).toFixed(1);
+
+    if (data.status === 'success') {
+      addLog(`Destination: ${data.destination}`, 'log-success');
+      addLog(`Done in ${elapsed}s`, 'log-success');
+
+      if (data.extracted && data.extracted.total_links > 0) {
+        addLog(`Extracted ${data.extracted.total_links} links`, 'log-success');
+        renderResults(data);
+        showAlert(`Bypassed & extracted ${data.extracted.total_links} links in ${elapsed}s`, 'success', '&#10004;');
+      } else {
+        const destHtml = `<a href="${esc(data.destination)}" target="_blank" style="color:var(--primary)">${esc(data.destination)}</a>`;
+        showAlert(`Bypassed in ${elapsed}s &mdash; ${destHtml}`, 'success', '&#10004;');
+      }
+    } else {
+      addLog(`Error: ${data.error}`, 'log-error');
+      showAlert(data.error, 'error', '&#10006;');
+    }
+  } catch (e) {
+    addLog(`Network error: ${e.message}`, 'log-error');
+    showAlert('Failed to reach bypass server', 'error', '&#10006;');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Bypass';
+    $('examples').classList.add('show');
+  }
+}
+
+// Enter key
+$('urlInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doBypass();
+});
+
+// Auto-bypass from hash
+window.addEventListener('load', () => {
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    try {
+      $('urlInput').value = decodeURIComponent(hash);
+      doBypass();
+    } catch {}
+  }
+});
+</script>
+</body>
+</html>
